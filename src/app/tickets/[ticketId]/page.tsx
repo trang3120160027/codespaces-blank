@@ -1,6 +1,7 @@
 import { Placeholder } from "@/components/placeholder";
 import { Button } from "@/components/ui/button";
 import { initialTickets } from "@/data";
+import { TicketItem } from "@/features/ticket/components/ticket-item";
 import { ticketsPath } from "@/paths";
 import Link from "next/link";
 
@@ -15,11 +16,8 @@ const TicketPage = async ({ params }: TicketPageProps) => {
   return (
     <>
       {ticket ? (
-        <div>
-          <h1>Ticket number {ticket.id}</h1>
-          <h2>{ticket.title}</h2>
-          <p>{ticket.content}</p>
-          <p>Status: {ticket.status}</p>
+        <div className="flex justify-center animate-fade-in-from-top">
+          <TicketItem ticket={ticket} isDetailed />
         </div>
       ) : (
         <Placeholder
