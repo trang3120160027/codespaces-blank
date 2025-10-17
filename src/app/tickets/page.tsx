@@ -1,25 +1,21 @@
 import { initialTickets } from "@/data";
-import { ticketsPath } from "@/paths";
-import { ticketPath } from "@/paths";
 
-import Link from "next/link";
+import { Heading } from "@/components/heading";
+import { TicketItem } from "@/features/ticket/components/ticket-item";
 
 const TicketsPage = () => {
   return (
-    <div>
-      <ul>
+    <div className="flex flex-col flex-1 gap-y-8">
+      <Heading
+        title="Welcome to the Tickets Page"
+        description="Here you can view and manage all your tickets."
+      />
+
+      <div className="flex flex-col gap-y-4 flex-1 animate-fade-in-from-top">
         {initialTickets.map((ticket) => (
-          <li key={ticket.id}>
-            <h2>{ticket.title}</h2>
-            <Link
-              href={ticketPath(ticket.id)}
-              className="text-blue-500 hover:underline"
-            >
-              View Details
-            </Link>
-          </li>
+          <TicketItem key={ticket.id} ticket={ticket} />
         ))}
-      </ul>
+      </div>
     </div>
   );
 };
