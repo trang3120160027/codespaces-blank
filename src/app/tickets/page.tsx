@@ -1,7 +1,7 @@
-import { initialTickets } from "@/data";
-
 import { Heading } from "@/components/heading";
-import { TicketItem } from "@/features/ticket/components/ticket-item";
+import { Suspense } from "react";
+import { TicketList } from "@/features/ticket/components/ticket-list";
+import Spinner from "@/components/spinner";
 
 const TicketsPage = () => {
   return (
@@ -11,11 +11,9 @@ const TicketsPage = () => {
         description="Here you can view and manage all your tickets."
       />
 
-      <div className="flex flex-col gap-y-4 flex-1 animate-fade-in-from-top">
-        {initialTickets.map((ticket) => (
-          <TicketItem key={ticket.id} ticket={ticket} />
-        ))}
-      </div>
+      <Suspense fallback={<Spinner />}>
+        <TicketList />
+      </Suspense>
     </div>
   );
 };
