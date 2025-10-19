@@ -2,6 +2,7 @@ import { Heading } from "@/components/heading";
 import { Suspense } from "react";
 import { TicketList } from "@/features/ticket/components/ticket-list";
 import Spinner from "@/components/spinner";
+import ClientErrorBoundary from "@/components/error/client-error-boundary";
 
 const TicketsPage = () => {
   return (
@@ -11,9 +12,11 @@ const TicketsPage = () => {
         description="Here you can view and manage all your tickets."
       />
 
-      <Suspense fallback={<Spinner />}>
-        <TicketList />
-      </Suspense>
+      <ClientErrorBoundary>
+        <Suspense fallback={<Spinner />}>
+          <TicketList />
+        </Suspense>
+      </ClientErrorBoundary>
     </div>
   );
 };
