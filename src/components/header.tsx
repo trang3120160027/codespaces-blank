@@ -18,7 +18,7 @@ const Header = () => {
 
       <div className="flex align-items gap-x-2">
         <ThemeSwitcher />
-        <Button asChild variant="default">
+        <Button asChild variant="outline">
           <Link href={ticketsPath()}>Tickets</Link>
         </Button>
       </div>
