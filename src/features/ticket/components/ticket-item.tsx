@@ -2,22 +2,32 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ticketPath } from "@/paths";
 import Link from "next/link";
 import { TICKET_ICONS } from "../constants";
-import { LucideSquareArrowOutUpRight } from "lucide-react";
+import { LucideSquareArrowOutUpRight, LucideTrash } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import clsx from "clsx";
+import { Ticket } from "@/generated/prisma";
+import { deleteTicket } from "../actions/delete-ticket";
 
 type TicketItemProps = {
-  ticket: import("../types").Ticket;
+  ticket: Ticket;
   isDetailed?: boolean;
 };
 
 const TicketItem = ({ ticket, isDetailed }: TicketItemProps) => {
   const detailButton = (
     <Button asChild variant="outline" size="icon">
-      <Link href={ticketPath(ticket.id)}>
+      <Link prefetch href={ticketPath(ticket.id)}>
         <LucideSquareArrowOutUpRight />
       </Link>
     </Button>
+  );
+
+  const deleteButton = (
+    <form action={deleteTicket.bind(null, ticket.id)}>
+      <Button variant="outline" size="icon" className="cursor-pointer">
+        <LucideTrash />
+      </Button>
+    </form>
   );
 
   return (
@@ -46,9 +56,9 @@ const TicketItem = ({ ticket, isDetailed }: TicketItemProps) => {
         </CardContent>
       </Card>
 
-      {isDetailed ? null : (
-        <div className="flex flex-col gap-y-1">{detailButton}</div>
-      )}
+      <div className="flex flex-col gap-y-1">
+        {isDetailed ? deleteButton : detailButton}
+      </div>
     </div>
   );
 };
