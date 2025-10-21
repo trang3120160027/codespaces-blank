@@ -3,8 +3,8 @@ import { Suspense } from "react";
 import { TicketList } from "@/features/ticket/components/ticket-list";
 import Spinner from "@/components/spinner";
 import ClientErrorBoundary from "@/components/error/client-error-boundary";
-import { TicketCreateForm } from "@/features/ticket/components/ticket-create-form";
 import { CardCompact } from "@/components/card-compact";
+import { TicketUpsertForm } from "@/features/ticket/components/ticket-upsert-form";
 
 const TicketsPage = () => {
   return (
@@ -17,7 +17,7 @@ const TicketsPage = () => {
       <CardCompact
         title="Create a New Ticket"
         description="Fill out the form below to create a new ticket."
-        content={<TicketCreateForm />}
+        content={<TicketUpsertForm />}
         className="w-full max-w-md mx-auto"
       />
 
