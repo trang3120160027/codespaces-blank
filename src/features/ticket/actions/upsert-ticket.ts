@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 
 export const upsertTicket = async (
   ticketId: string | undefined,
+  actionState: { message: string },
   formData: FormData
 ) => {
   const data = {
@@ -24,4 +25,6 @@ export const upsertTicket = async (
   if (ticketId) {
     redirect(ticketPath(ticketId));
   }
+
+  return { message: "Ticket created successfully!" };
 };
