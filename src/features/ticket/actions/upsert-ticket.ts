@@ -1,30 +1,50 @@
 "use server";
 
+import {
+  ActionState,
+  fromErrorToActionState,
+} from "@/components/form/utils/to-action-state";
 import { prisma } from "@/lib/prisma";
 import { ticketPath, ticketsPath } from "@/paths";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { z } from "zod";
+
+const upsertTicketSchema = z.object({
+  title: z
+    .string()
+    .min(1, "Title is required")
+    .max(100, "Title must be at most 100 characters"),
+  content: z
+    .string()
+    .min(1, "Content is required")
+    .max(1000, "Content must be at most 1000 characters"),
+});
 
 export const upsertTicket = async (
   ticketId: string | undefined,
-  actionState: { message: string },
+  actionState: ActionState,
   formData: FormData
 ) => {
-  const data = {
-    title: formData.get("title") as string,
-    content: formData.get("content") as string,
-  };
+  try {
+    const data = upsertTicketSchema.parse({
+      title: formData.get("title"),
+      content: formData.get("content"),
+    });
 
-  await prisma.ticket.upsert({
-    where: { id: ticketId || "" },
-    create: data,
-    update: data,
-  });
+    await prisma.ticket.upsert({
+      where: { id: ticketId || "" },
+      create: data,
+      update: data,
+    });
+  } catch (error) {
+    return fromErrorToActionState(error, formData);
+  }
 
   revalidatePath(ticketsPath());
   if (ticketId) {
     redirect(ticketPath(ticketId));
   }
 
-  return { message: "Ticket created successfully!" };
+  return { message: "Ticket created successfully!", fieldErrors: {} };
 };
