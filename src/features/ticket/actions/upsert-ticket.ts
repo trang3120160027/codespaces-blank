@@ -1,5 +1,6 @@
 "use server";
 
+import { setCookieByKey } from "@/actions/cookies";
 import {
   ActionState,
   fromErrorToActionState,
@@ -44,6 +45,7 @@ export const upsertTicket = async (
 
   revalidatePath(ticketsPath());
   if (ticketId) {
+    await setCookieByKey("toast", "Ticket updated successfully!");
     redirect(ticketPath(ticketId));
   }
 
