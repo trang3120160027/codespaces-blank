@@ -21,6 +21,10 @@ const upsertTicketSchema = z.object({
     .string()
     .min(1, "Content is required")
     .max(1000, "Content must be at most 1000 characters"),
+  deadline: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Deadline must be in YYYY-MM-DD format"),
+  bounty: z.coerce.number().positive("Bounty must be a positive number"),
 });
 
 export const upsertTicket = async (
@@ -32,6 +36,8 @@ export const upsertTicket = async (
     const data = upsertTicketSchema.parse({
       title: formData.get("title"),
       content: formData.get("content"),
+      deadline: formData.get("deadline"),
+      bounty: formData.get("bounty"),
     });
 
     await prisma.ticket.upsert({

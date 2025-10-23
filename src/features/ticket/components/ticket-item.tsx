@@ -1,4 +1,10 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardFooter,
+} from "@/components/ui/card";
 import { ticketEditPath, ticketPath } from "@/paths";
 import Link from "next/link";
 import { TICKET_ICONS } from "../constants";
@@ -66,6 +72,11 @@ const TicketItem = ({ ticket, isDetailed }: TicketItemProps) => {
             {ticket.content}
           </span>
         </CardContent>
+
+        <CardFooter className="flex justify-between items-center">
+          <p className="text-sm text-muted-foreground">{ticket.deadline}</p>
+          <p className="text-sm text-muted-foreground">{ticket.bounty}</p>
+        </CardFooter>
       </Card>
 
       <div className="flex flex-col gap-y-1">
