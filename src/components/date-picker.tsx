@@ -12,19 +12,29 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 
-import { useState } from "react";
+import { useImperativeHandle, useState } from "react";
 
 type DatePickerProps = {
   id: string;
   name: string;
   defaultValue?: string;
+  imperativeHandle?: React.RefObject<{ reset: () => void } | null>;
 };
 
-export const DatePicker = ({ id, name, defaultValue }: DatePickerProps) => {
+export const DatePicker = ({
+  id,
+  name,
+  defaultValue,
+  imperativeHandle,
+}: DatePickerProps) => {
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState<Date | undefined>(
     defaultValue ? new Date(defaultValue) : new Date()
   );
+
+  useImperativeHandle(imperativeHandle, () => ({
+    reset: () => setDate(new Date()),
+  }));
 
   const formattedStringDate = date ? format(date, "yyyy-MM-dd") : "";
 

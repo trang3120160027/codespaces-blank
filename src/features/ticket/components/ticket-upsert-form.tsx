@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { upsertTicket } from "../actions/upsert-ticket";
 import { Ticket } from "@/generated/prisma";
 import { SubmitButton } from "@/components/form/submit-button";
-import { useActionState } from "react";
+import { useActionState, useRef } from "react";
 import { FieldError } from "@/components/form/field-error";
 import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
 import { Form } from "@/components/form/form";
@@ -23,8 +23,14 @@ const TicketUpsertForm = ({ ticket }: TicketUpsertFormProps) => {
     EMPTY_ACTION_STATE
   );
 
+  const datePickerImperativeHandle = useRef<{ reset: () => void }>(null);
+
+  const handleSuccess = () => {
+    datePickerImperativeHandle.current?.reset();
+  };
+
   return (
-    <Form action={action} actionState={actionState}>
+    <Form action={action} actionState={actionState} onSuccess={handleSuccess}>
       <Label htmlFor="title">Title</Label>
       <Input
         id="title"
@@ -53,9 +59,10 @@ const TicketUpsertForm = ({ ticket }: TicketUpsertFormProps) => {
             id="deadline"
             name="deadline"
             defaultValue={
-              (actionState.payload?.get("deadline") as string) ??
+                (actionState.payload?.get("deadline") as string) ??
               ticket?.deadline
             }
+            imperativeHandle={datePickerImperativeHandle}
           />
           <FieldError actionState={actionState} name="deadline" />
         </div>
