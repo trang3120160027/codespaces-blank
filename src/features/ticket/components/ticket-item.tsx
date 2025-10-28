@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import clsx from "clsx";
 import { Ticket } from "@/generated/prisma";
 import { deleteTicket } from "../actions/delete-ticket";
+import { toCurrencyFromcent } from "@/utils/currency";
 
 type TicketItemProps = {
   ticket: Ticket;
@@ -75,7 +76,9 @@ const TicketItem = ({ ticket, isDetailed }: TicketItemProps) => {
 
         <CardFooter className="flex justify-between items-center">
           <p className="text-sm text-muted-foreground">{ticket.deadline}</p>
-          <p className="text-sm text-muted-foreground">{ticket.bounty}</p>
+          <p className="text-sm text-muted-foreground">
+            {toCurrencyFromcent(ticket.bounty)}
+          </p>
         </CardFooter>
       </Card>
 

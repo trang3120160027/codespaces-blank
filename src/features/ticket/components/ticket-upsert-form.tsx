@@ -10,6 +10,8 @@ import { useActionState } from "react";
 import { FieldError } from "@/components/form/field-error";
 import { EMPTY_ACTION_STATE } from "@/components/form/utils/to-action-state";
 import { Form } from "@/components/form/form";
+import { fromCent } from "@/utils/currency";
+import { DatePicker } from "@/components/date-picker";
 
 type TicketUpsertFormProps = {
   ticket?: Ticket;
@@ -47,10 +49,9 @@ const TicketUpsertForm = ({ ticket }: TicketUpsertFormProps) => {
       <div className="flex gap-x-2 my-2">
         <div className="w-1/2 flex flex-col gap-y-2">
           <Label htmlFor="deadline">Deadline</Label>
-          <Input
+          <DatePicker
             id="deadline"
             name="deadline"
-            type="date"
             defaultValue={
               (actionState.payload?.get("deadline") as string) ??
               ticket?.deadline
@@ -59,7 +60,7 @@ const TicketUpsertForm = ({ ticket }: TicketUpsertFormProps) => {
           <FieldError actionState={actionState} name="deadline" />
         </div>
         <div className="w-1/2 flex flex-col gap-y-2">
-          <Label htmlFor="bounty">Bounty</Label>
+          <Label htmlFor="bounty">Bounty ($)</Label>
           <Input
             id="bounty"
             name="bounty"
@@ -67,7 +68,7 @@ const TicketUpsertForm = ({ ticket }: TicketUpsertFormProps) => {
             step=".01"
             defaultValue={
               (actionState.payload?.get("bounty") as string) ??
-              ticket?.bounty?.toString()
+              (ticket?.bounty ? fromCent(ticket.bounty) : "")
             }
           />
           <FieldError actionState={actionState} name="bounty" />
