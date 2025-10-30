@@ -8,15 +8,10 @@ import {
 import { ticketEditPath, ticketPath } from "@/paths";
 import Link from "next/link";
 import { TICKET_ICONS } from "../constants";
-import {
-  LucidePencil,
-  LucideSquareArrowOutUpRight,
-  LucideTrash,
-} from "lucide-react";
+import { LucidePencil, LucideSquareArrowOutUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import clsx from "clsx";
 import { Ticket } from "@/generated/prisma";
-import { deleteTicket } from "../actions/delete-ticket";
 import { toCurrencyFromcent } from "@/utils/currency";
 
 import { TicketMoreMenu } from "./ticket-more-menu";
@@ -43,14 +38,6 @@ const TicketItem = ({ ticket, isDetailed }: TicketItemProps) => {
         <LucidePencil />
       </Link>
     </Button>
-  );
-
-  const deleteButton = (
-    <form action={deleteTicket.bind(null, ticket.id)}>
-      <Button variant="outline" size="icon" className="cursor-pointer">
-        <LucideTrash />
-      </Button>
-    </form>
   );
 
   const moreMenu = (
@@ -101,7 +88,6 @@ const TicketItem = ({ ticket, isDetailed }: TicketItemProps) => {
         {isDetailed ? (
           <>
             {editButton}
-            {deleteButton}
             {moreMenu}
           </>
         ) : (
