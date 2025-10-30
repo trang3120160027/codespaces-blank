@@ -19,6 +19,10 @@ import { Ticket } from "@/generated/prisma";
 import { deleteTicket } from "../actions/delete-ticket";
 import { toCurrencyFromcent } from "@/utils/currency";
 
+import { TicketMoreMenu } from "./ticket-more-menu";
+
+import { LucideMoreVertical } from "lucide-react";
+
 type TicketItemProps = {
   ticket: Ticket;
   isDetailed?: boolean;
@@ -47,6 +51,17 @@ const TicketItem = ({ ticket, isDetailed }: TicketItemProps) => {
         <LucideTrash />
       </Button>
     </form>
+  );
+
+  const moreMenu = (
+    <TicketMoreMenu
+      ticket={ticket}
+      trigger={
+        <Button variant="outline" size="icon" className="cursor-pointer">
+          <LucideMoreVertical />
+        </Button>
+      }
+    />
   );
 
   return (
@@ -87,6 +102,7 @@ const TicketItem = ({ ticket, isDetailed }: TicketItemProps) => {
           <>
             {editButton}
             {deleteButton}
+            {moreMenu}
           </>
         ) : (
           <>
