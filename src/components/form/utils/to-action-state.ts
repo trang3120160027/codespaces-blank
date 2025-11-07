@@ -1,3 +1,4 @@
+import { APIError } from "better-auth";
 import { ZodError } from "zod";
 
 export type ActionState = {
@@ -24,6 +25,15 @@ export const fromErrorToActionState = (
       message: "",
       payload: formData,
       fieldErrors: error.flatten().fieldErrors,
+      timestamp: Date.now(),
+    };
+  } else if (error instanceof APIError) {
+    console.log(error);
+    return {
+      status: "ERROR",
+      message: error.message,
+      payload: formData,
+      fieldErrors: {},
       timestamp: Date.now(),
     };
   } else if (error instanceof Error) {

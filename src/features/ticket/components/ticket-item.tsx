@@ -25,7 +25,7 @@ type TicketItemProps = {
 
 const TicketItem = ({ ticket, isDetailed }: TicketItemProps) => {
   const detailButton = (
-    <Button asChild variant="outline" size="icon">
+    <Button asChild variant="ghost" size="icon">
       <Link prefetch href={ticketPath(ticket.id)}>
         <LucideSquareArrowOutUpRight />
       </Link>
@@ -33,7 +33,7 @@ const TicketItem = ({ ticket, isDetailed }: TicketItemProps) => {
   );
 
   const editButton = (
-    <Button asChild variant="outline" size="icon">
+    <Button asChild variant="ghost" size="icon">
       <Link prefetch href={ticketEditPath(ticket.id)}>
         <LucidePencil />
       </Link>
@@ -44,7 +44,7 @@ const TicketItem = ({ ticket, isDetailed }: TicketItemProps) => {
     <TicketMoreMenu
       ticket={ticket}
       trigger={
-        <Button variant="outline" size="icon" className="cursor-pointer">
+        <Button variant="ghost" size="icon" className="cursor-pointer">
           <LucideMoreVertical />
         </Button>
       }

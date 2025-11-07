@@ -6,7 +6,7 @@ const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
       attribute="class"
       defaultTheme="system"
       enableSystem
-      themes={["light", "dark"]}
+      disableTransitionOnChange
     >
       {children}
     </BaseThemeProvider>

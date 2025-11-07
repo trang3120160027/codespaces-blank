@@ -30,7 +30,7 @@ const upsertTicketSchema = z.object({
 
 export const upsertTicket = async (
   ticketId: string | undefined,
-  actionState: ActionState,
+  _actionState: ActionState,
   formData: FormData
 ) => {
   try {

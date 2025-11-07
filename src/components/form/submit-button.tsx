@@ -1,23 +1,27 @@
+"use client";
+
 import { useFormStatus } from "react-dom";
 import { Button } from "../ui/button";
 import { LucideLoaderCircle } from "lucide-react";
 
 type SubmitButtonProps = {
-  label: string;
+  label?: string;
+  disabled?: boolean;
+  icon?: React.ReactElement;
 };
 
-const SubmitButton = ({ label }: SubmitButtonProps) => {
+const SubmitButton = ({ label, disabled, icon }: SubmitButtonProps) => {
   const { pending } = useFormStatus();
 
   return (
     <Button
-      disabled={pending}
+      disabled={pending || disabled}
       type="submit"
-      variant="outline"
-      className="cursor-pointer"
+      variant="default"
+      className="cursor-pointer w-full"
     >
-      {pending && <LucideLoaderCircle className="animate-spin" />}
       {label}
+      {pending ? <LucideLoaderCircle className="animate-spin" /> : icon}
     </Button>
   );
 };

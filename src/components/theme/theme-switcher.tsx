@@ -10,7 +10,7 @@ const ThemeSwitcher = () => {
   return (
     <>
       <Button
-        variant="outline"
+        variant="ghost"
         size="icon"
         style={{ cursor: "pointer" }}
         onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
